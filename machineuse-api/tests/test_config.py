@@ -38,9 +38,7 @@ def test_invalid_analytics_dsn(config: MachineUseConfig, dsn: str) -> None:
     config.analytics.backend = AnalyticsBackend.POSTGRESQL
     config.analytics.connection_string = dsn
 
-    assert config.validate() == [
-        "PostgreSQL analytics backend requires valid connection string"
-    ]
+    assert config.validate() == ["PostgreSQL analytics backend requires valid connection string"]
 
 
 def test_non_postgres_backends_keep_existing_behavior(config: MachineUseConfig) -> None:
